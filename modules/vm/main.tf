@@ -25,4 +25,11 @@ resource "azurerm_linux_virtual_machine" "this" {
   }
 
   tags = var.tags
+
+  lifecycle {
+    ignore_changes = [
+      os_disk[0].name,
+      os_disk[0].disk_size_gb,
+    ]
+  }
 }
